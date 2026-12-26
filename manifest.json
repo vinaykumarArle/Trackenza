@@ -1,7 +1,7 @@
 {
   "name": "Food Water Activity Logger",
   "short_name": "Fuel Log",
-  "description": "Log food, water, workouts and walking, with daily targets, reminders and next-day plans. Works offline; your data stays on this device.",
+  "description": "Log food, water, workouts and walking offline with daily targets, smart meal estimates, reminders and next-day plans. No logins or cloud tracking—your data stays on this device.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
