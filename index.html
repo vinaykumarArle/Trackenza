@@ -731,85 +731,181 @@ function computeTargets(p){
 function targets(){ return computeTargets(state.profile); }
 
 var FOODS = [
-["Idli","idli,idlis","1 piece",58,2,12,0.4,1],
-["Dosa","dosa,dosai","1 plain dosa",168,4,30,3.5,1.5],
-["Masala dosa","masala dosa","1 dosa with potato filling",290,6,45,9,3],
-["Rava dosa","rava dosa","1 dosa",220,5,34,7,1.5],
-["Uttapam","uttapam,uthappam","1 piece",200,5,34,4.5,2],
-["Upma","upma","1 bowl",230,5,38,6,3],
-["Poha","poha","1 bowl",250,4,44,6,2.5],
-["Pongal","pongal","1 bowl",300,8,44,9,3],
-["Paratha","paratha,parantha","1 piece",210,4,30,8,3],
+// --- South Indian & Telugu Tiffins / Breakfast ---
+["Idli","idli,idlis,steamed idli","1 piece (40 g)",58,2,12,0.4,1],
+["Sambar idli","sambar idli,idli sambar","2 pieces with sambar",240,8,42,4,5],
+["Ghee karam idli","ghee karam idli,karam idli,podi idli","2 pieces",230,5,30,9,2.5],
+["Dosa","dosa,dosai,plain dosa","1 plain dosa",168,4,30,3.5,1.5],
+["Masala dosa","masala dosa,mysore masala dosa","1 dosa with potato filling",290,6,45,9,3],
+["Rava dosa","rava dosa,onion rava dosa","1 dosa",220,5,34,7,1.5],
+["Pesarattu","pesarattu,pesara attu,moong dal dosa,upma pesarattu","1 dosa",190,9,28,4.5,4],
+["Upma pesarattu","upma pesarattu,mla pesarattu","1 stuffed dosa",310,12,48,7,5.5],
+["Dibba rotti","dibba rotti,minapa rotti","1 thick piece",260,7,40,8,3],
+["Sarva pindi","sarva pindi,ginne appa","1 piece",240,6,34,9,3.5],
+["Uttapam","uttapam,uthappam,onion uttapam","1 piece",200,5,34,4.5,2],
+["Upma","upma,rava upma,semolina upma,suji upma","1 bowl (200 g)",230,5,38,6,3],
+["Semiya upma","semiya upma,vermicelli upma","1 bowl (200 g)",240,5,40,6,2.5],
+["Atukula upma / Poha","poha,atukula upma,aval upma","1 bowl (200 g)",250,4,44,6,2.5],
+["Pongal / Ven pongal","pongal,ven pongal,kandipappu pongal,khara pongal","1 bowl (220 g)",300,9,44,9,3.5],
+["Chakkera pongali","chakkera pongali,sweet pongal","1 small bowl (150 g)",340,6,56,10,2],
+["Idiyappam","idiyappam,string hoppers","2 pieces",180,3,38,1.5,1.5],
+["Appam","appam","1 piece",130,2.5,24,2.5,1],
+["Puttu","puttu","1 piece",220,4,44,3,3],
+["Poori / Puri","puri,poori","1 piece",110,2,13,5.5,1],
+["Poori bhaji","poori bhaji,puri curry,poori kurma","2 pooris + curry",360,7,46,16,4],
+["Bonda / Mysore bajji","mysore bonda,mysore bajji,bonda,aloo bonda","2 pieces",260,4,30,14,2],
+["Medu vada / Garelu","vada,medu vada,garelu,minapa garelu","1 piece",150,4,16,8,2],
+["Masala vada","masala vada,senaga pappu vada,paruppu vada","1 piece",145,5,15,7,2.5],
+["Alasanda vada","alasanda vada,lobia vada","1 piece",135,5.5,15,6,3],
+["Dahi vada / Perugu vada","dahi vada,perugu vada,perugu garelu","2 pieces",280,10,32,12,2.5],
+["Ragi ambali / malt","ragi ambali,ragi malt,ragi java","1 glass (250 ml)",120,3,25,1,3],
+["Jonna ambali / malt","jonna ambali,jonna java,jowar malt","1 glass (250 ml)",125,3.5,25,1,3],
+["Ragi sangati / mudde","ragi sangati,ragi mudde,ragi ball","1 ball (200 g)",220,4.5,46,1,5],
+
+// --- Rice, Biryani & Meals ---
+["Cooked rice","rice,cooked rice,steamed rice,white rice,annam","1 cup (160 g)",205,4,45,0.4,1],
+["Brown rice","brown rice","1 cup (160 g)",215,5,45,1.8,3.5],
+["Jeera rice","jeera rice","1 cup (160 g)",240,4,46,4,1.5],
+["Bagara rice","bagara rice,kushka,pulao rice","1 cup (180 g)",290,5,48,8,2],
+["Veg pulao","veg pulao,vegetable pulao","1 plate (250 g)",340,7,56,9,4],
+["Pulihora / Tamarind rice","pulihora,chinthapandu pulihora,tamarind rice,lemon rice,nimmakaya pulihora","1 bowl (200 g)",330,6,54,10,3],
+["Curd rice / Daddojanam","curd rice,daddojanam,perugu annam","1 bowl (200 g)",260,7,40,7,1],
+["Tomato rice","tomato rice,tomato bath","1 bowl (200 g)",290,5,48,8,3],
+["Bisi bele bath","bisi bele bath,sambar rice","1 bowl (250 g)",340,10,54,9,6],
+["Khichdi / Pulagam","khichdi,khichri,pulagam","1 bowl (250 g)",320,10,52,7,5],
+["Veg biryani","veg biryani,vegetable biryani,paneer biryani","1 plate (300 g)",450,9,72,13,5],
+["Chicken biryani","chicken biryani,hyderabadi chicken biryani,dum biryani","1 plate (320 g)",560,28,68,18,4],
+["Mutton biryani","mutton biryani,hyderabadi mutton biryani","1 plate (320 g)",620,30,66,24,4],
+["Egg biryani","egg biryani","1 plate (300 g)",500,18,68,16,4],
+["Veg fried rice","veg fried rice,fried rice","1 plate (250 g)",380,8,58,12,4],
+["Egg fried rice","egg fried rice","1 plate (250 g)",430,14,58,15,3.5],
+["Chicken fried rice","chicken fried rice","1 plate (250 g)",470,22,56,16,3.5],
+
+// --- Rotis & Breads ---
+["Roti / Chapati","roti,chapati,phulka,chapathi","1 piece (35 g)",104,3,18,2.5,2.5],
+["Jowar roti / Jonna rotte","jowar roti,jonna rotte,jonna roti","1 piece (45 g)",110,3.5,22,1,3.5],
+["Ragi roti","ragi roti,ragi rotte","1 piece (45 g)",115,3,23,1,4],
+["Paratha","paratha,parantha,plain paratha","1 piece",210,4,30,8,3],
 ["Aloo paratha","aloo paratha","1 piece",290,6,42,11,4],
-["Roti / chapati","roti,chapati,phulka","1 piece",104,3,18,2.5,2.5],
-["Naan","naan","1 piece",260,7,45,6,2],
-["Puri","puri,poori","1 piece",110,2,13,5.5,1],
-["Cooked rice","rice,cooked rice,steamed rice","1 cup",205,4,45,0.4,1],
-["Jeera rice","jeera rice","1 cup",240,4,46,4,1.5],
-["Veg biryani","veg biryani,vegetable biryani","1 plate",450,9,72,13,5],
-["Chicken biryani","chicken biryani","1 plate",560,28,68,18,4],
-["Mutton biryani","mutton biryani","1 plate",620,30,66,24,4],
-["Egg biryani","egg biryani","1 plate",500,18,68,16,4],
-["Khichdi","khichdi,khichri","1 bowl",320,10,52,7,5],
-["Dal","dal,daal,lentils","1 bowl",180,11,26,4,7],
-["Sambar","sambar,sambhar","1 cup",130,6,18,4,4],
-["Rasam","rasam","1 cup",60,2,9,1.5,1.5],
-["Rajma","rajma","1 bowl",240,12,36,5,9],
-["Chole","chole,chana masala,chickpea curry","1 bowl",270,11,38,8,10],
-["Paneer curry","paneer,paneer butter masala,palak paneer","1 bowl",320,15,14,23,3],
-["Veg curry / sabzi","veg curry,sabzi,vegetable curry,mixed veg,aloo gobi,bhindi","1 bowl",170,4,18,9,5],
-["Chicken curry","chicken curry,butter chicken","1 bowl",340,30,12,19,2],
-["Egg curry","egg curry","1 bowl (2 eggs)",260,15,10,18,1.5],
-["Fish curry","fish curry","1 bowl",280,28,8,15,1.5],
-["Mutton curry","mutton curry","1 bowl",380,28,9,25,1.5],
-["Boiled egg","boiled egg,egg","1 egg",78,6.3,0.6,5.3,0],
-["Omelette","omelette,omlette","2-egg omelette",190,13,2,15,0],
-["Curd / dahi","curd,dahi,yogurt,yoghurt","1 cup",150,8,12,8,0],
-["Raita","raita","1 small bowl",70,3,6,4,0.5],
-["Buttermilk","buttermilk,chaas,chaach","1 glass",60,3,7,2,0],
-["Lassi","lassi","1 glass",210,7,30,7,0],
-["Milk","milk","1 glass (250 ml)",155,8,12,8,0],
-["Tea with sugar","tea,chai,masala tea","1 cup",60,1.5,9,2,0],
-["Filter coffee","filter coffee,coffee","1 cup",55,1.5,7,2.2,0],
-["Fruit juice","juice,orange juice","1 glass",120,2,28,0.5,0.5],
-["Banana","banana","1 medium",105,1.3,27,0.4,3],
-["Apple","apple","1 medium",95,0.5,25,0.3,4.4],
-["Mango","mango","1 medium",150,1.5,38,0.6,3],
-["Orange","orange","1 medium",62,1.2,15,0.2,3],
-["Papaya","papaya","1 bowl",65,1,16,0.4,2.5],
-["Oats","oats,oatmeal","1 bowl cooked",220,7,38,4,5],
-["Bread","bread,toast","1 slice",80,2.5,14,1,1],
-["Peanut butter","peanut butter","1 tbsp",95,4,3,8,1],
-["Sprouts","sprouts,sprouted moong","1 bowl",150,10,24,1.5,7],
-["Salad","salad","1 bowl",60,2,10,1.5,3.5],
-["Veg soup","soup,tomato soup,veg soup","1 bowl",90,3,14,2.5,3],
-["Samosa","samosa","1 piece",260,4,32,13,3],
-["Pakora","pakora,pakoda,bajji","4 pieces",220,5,24,12,3],
-["Vada","vada,medu vada","1 piece",150,4,16,8,2],
-["Dhokla","dhokla","2 pieces",160,6,26,4,2],
-["Momos","momos,momo","6 steamed",280,10,42,7,3],
-["Maggi / instant noodles","maggi,noodles","1 pack cooked",400,8,56,16,3],
-["Pasta","pasta","1 plate",480,14,74,14,5],
+["Paneer paratha","paneer paratha","1 piece",320,11,38,13,3.5],
+["Naan","naan,butter naan,garlic naan","1 piece",260,7,45,6,2],
+["Rumali roti","rumali roti","1 piece",140,4,26,2,1.5],
+["Bread","bread,toast,brown bread,white bread","1 slice",80,2.5,14,1,1],
+
+// --- Telugu Pappu, Charu, Pulusu & Veg Curries ---
+["Dal / Pappu","dal,daal,lentils,pappu,kandipappu,muddha pappu,tomato pappu","1 bowl (150 g)",180,11,26,4,7],
+["Thotakura pappu","thotakura pappu,palak pappu,spinach dal,amaranth dal","1 bowl (150 g)",175,10,24,4,6.5],
+["Gongura pappu","gongura pappu,sorrel dal","1 bowl (150 g)",180,10,25,4.5,6.5],
+["Mamidikaya pappu","mamidikaya pappu,mango dal","1 bowl (150 g)",185,10,27,4,6],
+["Sambar","sambar,sambhar","1 cup (200 ml)",130,6,18,4,4],
+["Rasam / Charu","rasam,charu,tomato charu,miriyala charu,ulava charu","1 cup (200 ml)",60,2,9,1.5,1.5],
+["Pachi pulusu","pachi pulusu","1 cup (200 ml)",50,1,9,1,1],
+["Majjiga charu","majjiga charu,majjiga pulusu,mor kuzhambu,buttermilk curry","1 bowl (150 ml)",95,3,6,6,0.5],
+["Bendakaya pulusu","bendakaya pulusu,okra stew,bhindi pulusu","1 bowl (150 g)",130,3,14,6,4],
+["Gutti vankaya","gutti vankaya,stuffed brinjal,vankaya curry,brinjal curry","1 bowl (150 g)",210,4,15,15,5],
+["Cabbage fry","cabbage fry,cabbage poriyal,cabbage vepudu,cabbage","1 bowl (150 g)",130,3,10,8,4],
+["Dondakaya fry","dondakaya fry,dondakaya vepudu,tindora fry","1 bowl (150 g)",145,2.5,11,10,4],
+["Bendakaya fry","bendakaya fry,bhindi fry,okra fry","1 bowl (150 g)",160,3,12,11,4.5],
+["Aloo fry / Bangaladumpa","aloo fry,bangaladumpa fry,potato fry,aloo curry","1 bowl (150 g)",210,3,26,10,3.5],
+["Kakarakaya fry","kakarakaya fry,karela fry,bitter gourd fry","1 bowl (150 g)",155,3,11,11,4.5],
+["Beerakaya curry","beerakaya curry,ridge gourd curry,sorakaya curry,lauki curry","1 bowl (150 g)",110,2.5,10,6,3.5],
+["Veg curry / Sabzi","veg curry,sabzi,vegetable curry,mixed veg,aloo gobi,koora","1 bowl (150 g)",170,4,18,9,5],
+["Rajma","rajma,rajma masala","1 bowl (200 g)",240,12,36,5,9],
+["Chole","chole,chana masala,chickpea curry","1 bowl (200 g)",270,11,38,8,10],
+["Paneer curry","paneer,paneer butter masala,palak paneer,kadai paneer,matar paneer","1 bowl (180 g)",320,15,14,23,3],
+["Soya keema / Meal maker","soya keema,soya keema curry,soya chunks,meal maker,soya curry","1 bowl (150 g)",220,24,14,7,6],
+
+// --- Non-Veg (Chicken, Egg, Fish, Mutton) ---
+["Chicken curry","chicken curry,andhra chicken curry,kodi koora,butter chicken","1 bowl (180 g)",340,30,12,19,2],
+["Chicken fry","chicken fry,kodi vepudu,andhra chicken fry,pepper chicken","150 g",310,32,6,17,1],
+["Grilled chicken","grilled chicken,chicken breast,tandoori chicken","150 g",250,42,2,8,0],
+["Chicken 65","chicken 65,chicken pakoda,chicken manchurian","150 g",360,26,14,22,1],
+["Gongura chicken","gongura chicken,gongura mamsam","1 bowl (180 g)",350,30,10,21,2],
+["Mutton curry","mutton curry,mamsam koora,golichina mamsam","1 bowl (180 g)",380,28,9,25,1.5],
+["Egg curry","egg curry,guddu koora,egg pulusu","1 bowl (2 eggs)",260,15,10,18,1.5],
+["Egg bhurji","egg bhurji,egg porutu","2 eggs",220,14,4,16,0.5],
+["Boiled egg","boiled egg,egg,egg white","1 egg",78,6.3,0.6,5.3,0],
+["Omelette","omelette,omlette,bread omelette","2-egg omelette",190,13,2,15,0],
+["Fish curry","fish curry,chepala pulusu","1 bowl (180 g)",280,28,8,15,1.5],
+["Fish fry","fish fry,chepa vepudu","150 g",290,28,6,17,0.5],
+["Prawns curry / fry","prawns curry,prawns fry,royyala vepudu,royyala iguru","150 g",240,26,6,12,0.5],
+["Haleem","haleem,hyderabadi haleem","1 bowl (250 g)",460,24,42,22,4],
+
+// --- Street Food, Chaat, Indo-Chinese & Savoury Snacks ---
+["Punugulu","punugulu,punukulu,challa punugulu","8 pieces",240,5,32,10,2],
+["Mirchi bajji","mirchi bajji,mirapakaya bajji,stuffed mirchi bajji","2 pieces",230,5,24,13,3],
+["Banana / Aloo bajji","bajji,aratikaya bajji,aloo bajji,onion bajji,egg bajji","3 pieces",240,5,26,13,2.5],
+["Pakora / Pakodi","pakora,pakoda,onion pakoda,ulli pakodi,cabbage pakoda","1 bowl (80 g)",250,6,26,14,3],
+["Muri mixture / Jhal muri","muri mixture,murmura mixture,bhel puri,jhal muri,borugula mixture,muntha masala","1 bowl (100 g)",260,6,42,8,3.5],
+["Mixture / Kara boondi","mixture,bombay mixture,andhra mixture,kara boondi,chevda","1 small bowl (50 g)",270,7,26,16,3],
+["Murukku / Chakli / Janthikalu","murukku,chakli,janthikalu,sakinalu,chegodilu","3 pieces (50 g)",250,4,32,12,2],
+["Samosa","samosa,onion samosa,aloo samosa,mini samosa","1 piece",260,4,32,13,3],
+["Samosa chaat","samosa chaat,samosa chat,ragda samosa","1 plate",420,9,54,18,6],
+["Pani puri / Golgappa","pani puri,pani poori,golgappa,puchka","1 plate (6 puris)",210,4,34,6,3],
+["Dahi puri / Sev puri","dahi puri,sev puri,papdi chaat,chaat,chat,aloo tikki chaat","1 plate",340,8,48,13,4],
+["Pav bhaji","pav bhaji","1 plate (2 pav)",480,11,66,18,7],
+["Vada pav","vada pav","1 piece",300,6,42,12,3.5],
+["Puff / Patties","veg puff,egg puff,chicken puff,curry puff","1 piece",290,6,30,16,2],
+["Noodles / Hakka noodles","noodles,veg noodles,hakka noodles,chicken noodles,egg noodles,chowmein","1 plate (250 g)",390,9,58,13,3.5],
+["Maggi / Instant noodles","maggi,instant noodles","1 pack cooked",400,8,56,16,3],
+["Gobi / Veg manchurian","manchurian,gobi manchurian,veg manchurian","1 plate (150 g)",310,6,36,16,4],
+["Momos","momos,momo,veg momos,chicken momos","6 steamed",280,10,42,7,3],
+["Pasta","pasta,white sauce pasta,red sauce pasta","1 plate",480,14,74,14,5],
 ["Pizza","pizza","1 slice",285,12,36,10,2.5],
-["Burger","burger","1 burger",450,18,44,21,3],
-["Sandwich","sandwich","1 sandwich",320,10,42,12,4],
-["Whey protein","whey,protein shake,protein powder","1 scoop",120,24,3,1.5,0],
+["Burger","burger,veg burger,chicken burger","1 burger",450,18,44,21,3],
+["Sandwich","sandwich,grilled sandwich,veg sandwich,chicken sandwich","1 sandwich",320,10,42,12,4],
+["Dhokla","dhokla,khaman dhokla","2 pieces",160,6,26,4,2],
+
+// --- Healthy Snacks, Nuts, Dairy & Beverages ---
+["Roasted chana","roasted chana,putnalu,chana","1 cup (40 g)",150,8,23,2.5,6],
+["Makhana","makhana,fox nuts,phool makhana","1 bowl (30 g)",110,3,23,0.3,4],
+["Peanuts / Palli","peanuts,groundnuts,palli,boiled peanuts,masala peanuts","small handful (30 g)",170,8,5,14,2.5],
 ["Almonds","almonds,badam","10 pieces",70,2.5,2.5,6,1.5],
-["Peanuts","peanuts,groundnuts","small handful (30 g)",170,8,5,14,2.5],
-["Roasted chana","roasted chana,chana","1 cup (40 g)",150,8,23,2.5,6],
-["Makhana","makhana,fox nuts","1 bowl (30 g)",110,3,23,0.3,4],
+["Sprouts","sprouts,sprouted moong,molakalu","1 bowl (100 g)",150,10,24,1.5,7],
+["Khakhra","khakhra","2 pieces",160,4,26,4,3],
+["Curd / Dahi","curd,dahi,yogurt,yoghurt,perugu","1 cup (200 g)",150,8,12,8,0],
+["Raita","raita,perugu pachadi","1 small bowl (100 g)",70,3,6,4,0.5],
+["Buttermilk / Majjiga","buttermilk,chaas,chaach,majjiga","1 glass (250 ml)",60,3,7,2,0],
+["Lassi","lassi,sweet lassi","1 glass (250 ml)",210,7,30,7,0],
+["Milk","milk","1 glass (250 ml)",155,8,12,8,0],
+["Tea with sugar","tea,chai,masala tea,irani chai","1 cup (150 ml)",60,1.5,9,2,0],
+["Sugarfree tea","sugarfree tea,tea without sugar,black tea,green tea","1 cup (150 ml)",30,1.5,3,1.5,0],
+["Filter coffee","filter coffee,coffee","1 cup (150 ml)",55,1.5,7,2.2,0],
+["Fruit juice","juice,orange juice,sugarcane juice","1 glass (250 ml)",120,2,28,0.5,0.5],
+["Coconut water","coconut water,kobbari neellu","1 glass (250 ml)",46,1.7,9,0.5,2.6],
+["Whey protein","whey,protein shake,protein powder","1 scoop",120,24,3,1.5,0],
+
+// --- Fruits, Sweets & Condiments ---
+["Banana","banana,arati pandu","1 medium",105,1.3,27,0.4,3],
+["Apple","apple","1 medium",95,0.5,25,0.3,4.4],
+["Mango","mango,mamidi pandu","1 medium",150,1.5,38,0.6,3],
+["Orange","orange","1 medium",62,1.2,15,0.2,3],
+["Papaya","papaya,boppayi","1 bowl",65,1,16,0.4,2.5],
+["Watermelon","watermelon,puchakaya","1 bowl",46,0.9,11.5,0.2,0.6],
+["Guava","guava,jama pandu","1 medium",68,2.6,14,1,5.4],
+["Oats","oats,oatmeal,masala oats","1 bowl cooked",220,7,38,4,5],
+["Peanut butter","peanut butter","1 tbsp",95,4,3,8,1],
+["Salad","salad,cucumber salad","1 bowl",60,2,10,1.5,3.5],
+["Veg soup","soup,tomato soup,veg soup,sweet corn soup","1 bowl",90,3,14,2.5,3],
 ["Dates","dates,khajoor","3 pieces",90,0.6,24,0,2],
-["Biscuits","biscuit,biscuits,cookies,cookie","2 pieces",140,2,20,6,0.5],
+["Dark chocolate","dark chocolate,chocolate","2 squares (20 g)",110,1.5,10,7,2],
+["Biscuits","biscuit,biscuits,cookies,cookie,osmania biscuit","2 pieces",140,2,20,6,0.5],
 ["Cake","cake,pastry","1 slice",320,4,48,13,1.5],
 ["Ice cream","ice cream","1 scoop",180,3,24,8,0.5],
 ["Gulab jamun","gulab jamun","2 pieces",300,4,46,11,1],
+["Bobbatlu / Puran poli","bobbatlu,bakshalu,puran poli,obbattu","1 piece",260,5,44,7,3],
+["Boorelu / Poornalu","boorelu,poornalu,poornam boorelu","2 pieces",280,5,46,9,3],
+["Sunnundalu / Laddu","sunnundalu,laddu,ladoo,besan laddu,rava laddu","1 piece",180,4,22,8,1.5],
+["Kajjikayalu / Garijalu","kajjikayalu,garijalu,gujiya","2 pieces",270,4,36,12,2],
+["Double ka meetha","double ka meetha,shahi tukda","1 small bowl",350,6,48,15,1.5],
+["Payasam / Kheer","payasam,kheer,semiya payasam","1 small bowl",220,5,34,7,1],
+["Coconut chutney","coconut chutney,kobbari pachadi,chutney","2 tbsp",90,1,4,8,1.5],
+["Peanut chutney","peanut chutney,palli pachadi","2 tbsp",110,4,5,8.5,1.5],
+["Gongura pachadi / Pickle","gongura pachadi,avakaya,pickle,pachadi","1 tbsp",45,0.5,2,4,0.5],
 ["Ghee","ghee","1 tsp",45,0,0,5,0],
 ["Butter","butter","1 tsp",36,0,0,4,0],
 ["Sugar","sugar","1 tsp",16,0,4,0,0],
-["Honey","honey","1 tsp",21,0,6,0,0],
-["Coconut chutney","coconut chutney,chutney","2 tbsp",90,1,4,8,1.5],
-["Grilled chicken","grilled chicken,chicken breast,tandoori chicken","150 g",250,42,2,8,0],
-["Paneer tikka","paneer tikka","6 pieces",280,16,10,19,2]
+["Honey","honey","1 tsp",21,0,6,0,0]
 ];
 var QTY_WORDS = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,half:0.5,quarter:0.25,a:1,an:1};
 function estimateFood(text){
@@ -817,19 +913,69 @@ function estimateFood(text){
   var segments = clean.split(/[,+;]|\band\b|\bwith\b/).map(function(s){return s.trim();}).filter(Boolean);
   var total={kcal:0,protein:0,carbs:0,fat:0,fiber:0};
   var matched=[], unmatched=[];
+  var SERVING_WEIGHT = {
+    "Idli":40, "Sambar idli":150, "Ghee karam idli":100, "Dosa":90, "Masala dosa":150,
+    "Rava dosa":100, "Pesarattu":110, "Upma pesarattu":180, "Dibba rotti":140,
+    "Sarva pindi":120, "Uttapam":120, "Upma":200, "Semiya upma":200,
+    "Atukula upma / Poha":200, "Pongal / Ven pongal":220, "Chakkera pongali":150,
+    "Poori / Puri":35, "Poori bhaji":220, "Bonda / Mysore bajji":100,
+    "Medu vada / Garelu":50, "Masala vada":50, "Alasanda vada":50,
+    "Dahi vada / Perugu vada":160, "Ragi ambali / malt":250, "Jonna ambali / malt":250,
+    "Ragi sangati / mudde":200, "Cooked rice":160, "Brown rice":160, "Jeera rice":160,
+    "Bagara rice":180, "Veg pulao":250, "Pulihora / Tamarind rice":200,
+    "Curd rice / Daddojanam":200, "Tomato rice":200, "Bisi bele bath":250,
+    "Khichdi / Pulagam":250, "Veg biryani":300, "Chicken biryani":320,
+    "Mutton biryani":320, "Egg biryani":300, "Veg fried rice":250,
+    "Egg fried rice":250, "Chicken fried rice":250, "Roti / Chapati":35,
+    "Jowar roti / Jonna rotte":45, "Ragi roti":45, "Paratha":70, "Aloo paratha":110,
+    "Paneer paratha":110, "Naan":85, "Dal / Pappu":150, "Thotakura pappu":150,
+    "Gongura pappu":150, "Mamidikaya pappu":150, "Sambar":200, "Rasam / Charu":200,
+    "Pachi pulusu":200, "Majjiga charu":150, "Bendakaya pulusu":150,
+    "Gutti vankaya":150, "Cabbage fry":150, "Dondakaya fry":150, "Bendakaya fry":150,
+    "Aloo fry / Bangaladumpa":150, "Kakarakaya fry":150, "Beerakaya curry":150,
+    "Veg curry / Sabzi":150, "Rajma":200, "Chole":200, "Paneer curry":180,
+    "Soya keema / Meal maker":150, "Chicken curry":180, "Chicken fry":150,
+    "Grilled chicken":150, "Chicken 65":150, "Gongura chicken":180,
+    "Mutton curry":180, "Egg curry":180, "Egg bhurji":120, "Boiled egg":50,
+    "Omelette":110, "Fish curry":180, "Fish fry":150, "Prawns curry / fry":150,
+    "Haleem":250, "Punugulu":120, "Mirchi bajji":110, "Banana / Aloo bajji":110,
+    "Pakora / Pakodi":80, "Muri mixture / Jhal muri":100, "Mixture / Kara boondi":50,
+    "Murukku / Chakli / Janthikalu":50, "Samosa":85, "Samosa chaat":220,
+    "Pani puri / Golgappa":150, "Dahi puri / Sev puri":180, "Pav bhaji":280,
+    "Vada pav":130, "Puff / Patties":90, "Noodles / Hakka noodles":250,
+    "Maggi / Instant noodles":200, "Gobi / Veg manchurian":150, "Momos":150,
+    "Pasta":250, "Roasted chana":40, "Makhana":30, "Peanuts / Palli":30,
+    "Almonds":14, "Sprouts":100, "Khakhra":40, "Curd / Dahi":200, "Raita":100,
+    "Buttermilk / Majjiga":250, "Lassi":250, "Milk":250, "Tea with sugar":150,
+    "Sugarfree tea":150, "Filter coffee":150, "Fruit juice":250, "Coconut water":250,
+    "Whey protein":32, "Oats":220, "Salad":150, "Veg soup":250,
+    "Coconut chutney":30, "Peanut chutney":30, "Gongura pachadi / Pickle":15,
+    "Ghee":5, "Butter":5, "Sugar":4, "Honey":7
+  };
   segments.forEach(function(seg){
-    var qty=null, rest=seg;
-    var frac=seg.match(/(\d+)\s*\/\s*(\d+)/);
-    var numM=seg.match(/\d+(\.\d+)?/);
-    if(frac){ qty=(+frac[1])/(+frac[2]); rest=seg.replace(frac[0]," "); }
-    else if(numM){ qty=parseFloat(numM[0]); rest=seg.replace(numM[0]," "); }
-    else{
-      var words=seg.split(/\s+/);
-      for(var i=0;i<words.length;i++){ if(QTY_WORDS[words[i]]!=null){ qty=QTY_WORDS[words[i]]; words[i]=""; break; } }
-      rest=words.join(" ");
+    var qty=null, unit=null, rest=seg;
+    var numUnitM = seg.match(/(\d+(?:\.\d+)?)\s*(kgs?|kilograms?|gms?|grams?|g|ml|ltrs?|litres?|liters?|l|oz|lbs?)\b/);
+    var frac = seg.match(/(\d+)\s*\/\s*(\d+)/);
+    var numM = seg.match(/\d+(\.\d+)?/);
+    if(numUnitM){
+      qty = parseFloat(numUnitM[1]);
+      unit = numUnitM[2].toLowerCase();
+      rest = seg.replace(numUnitM[0], " ");
+    } else if(frac){
+      qty = (+frac[1])/(+frac[2]);
+      rest = seg.replace(frac[0], " ");
+    } else if(numM){
+      qty = parseFloat(numM[0]);
+      rest = seg.replace(numM[0], " ");
+    } else {
+      var words = seg.split(/\s+/);
+      for(var i=0;i<words.length;i++){
+        if(QTY_WORDS[words[i]]!=null){ qty=QTY_WORDS[words[i]]; words[i]=""; break; }
+      }
+      rest = words.join(" ");
     }
     if(qty==null||qty<=0) qty=1;
-    rest=" "+rest.replace(/\b(cup|cups|bowl|bowls|plate|plates|glass|glasses|piece|pieces|slice|slices|scoop|scoops|tbsp|tsp|small|large|big|medium|of)\b/g," ").replace(/\s+/g," ").trim()+" ";
+    rest=" "+rest.replace(/\b(cup|cups|bowl|bowls|plate|plates|glass|glasses|piece|pieces|slice|slices|scoop|scoops|tbsp|tsp|small|large|big|medium|of|g|gm|gms|gram|grams|kg|kgs|ml|l|ltr|ltrs)\b/g," ").replace(/\s+/g," ").trim()+" ";
     var best=null, bestLen=0;
     FOODS.forEach(function(f){
       f[1].split(",").forEach(function(alias){
@@ -840,9 +986,30 @@ function estimateFood(text){
       });
     });
     if(best){
-      total.kcal+=best[3]*qty; total.protein+=best[4]*qty; total.carbs+=best[5]*qty; total.fat+=best[6]*qty; total.fiber+=best[7]*qty;
-      matched.push({name:best[0], qty:qty, serving:best[2], kcal:best[3]*qty});
-    }else if(rest.trim()) unmatched.push(seg);
+      var mult = qty;
+      var labelQty = qty;
+      if(unit){
+        var grams = qty;
+        if(unit==="kg"||unit==="kgs"||unit==="kilogram"||unit==="kilograms"||unit==="l"||unit==="ltr"||unit==="ltrs"||unit==="litre"||unit==="litres"||unit==="liter"||unit==="liters"){
+          grams = qty * 1000;
+        } else if(unit==="oz"){
+          grams = qty * 28.35;
+        } else if(unit==="lb"||unit==="lbs"){
+          grams = qty * 453.59;
+        }
+        var baseW = SERVING_WEIGHT[best[0]] || 150;
+        mult = grams / baseW;
+        labelQty = qty + unit;
+      }
+      total.kcal += best[3]*mult;
+      total.protein += best[4]*mult;
+      total.carbs += best[5]*mult;
+      total.fat += best[6]*mult;
+      total.fiber += best[7]*mult;
+      matched.push({name:best[0], qty:labelQty, serving:best[2], kcal:best[3]*mult});
+    } else if(rest.trim()) {
+      unmatched.push(seg);
+    }
   });
   return {total:total, matched:matched, unmatched:unmatched};
 }
@@ -1213,7 +1380,7 @@ function runEstimate(){
   $("meal-carbs").value=Math.round(est.total.carbs*10)/10;
   $("meal-fat").value=Math.round(est.total.fat*10)/10;
   $("meal-fiber").value=Math.round(est.total.fiber*10)/10;
-  box.innerHTML="<b>Estimate:</b> "+est.matched.map(function(m){return esc(m.name)+" × "+m.qty+" ≈ "+fmt(m.kcal)+" kcal";}).join(" · ");
+  box.innerHTML="<b>Estimate:</b> "+est.matched.map(function(m){return esc(m.name)+" ("+esc(m.qty)+") ≈ "+fmt(m.kcal)+" kcal";}).join(" · ")+(est.unmatched.length?"<br><span style=\"color:var(--muted)\">Not recognised: "+esc(est.unmatched.join(", "))+"</span>":"");
   box.classList.add("show");
 }
 $("estimate-btn").addEventListener("click",runEstimate);

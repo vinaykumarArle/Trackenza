@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fuel-log-v2';
+const CACHE_NAME = 'fuel-log-v4';
 const ASSETS = [
   './',
   './index.html',
