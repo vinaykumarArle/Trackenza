@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#075e54">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fuel Log">
+<meta name="description" content="Log food, water, workouts and walking, with daily targets, reminders and next-day plans. Works offline; your data stays on this device.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>Food Water Activity Logger</title>
+<style>
+:root{
+  --bg:#eef5f1; --bg2:#e2efe8; --card:#ffffff; --card2:#f6faf7;
+  --ink:#122620; --muted:#5c7168; --line:#d8e6de;
+  --teal:#075e54; --teal2:#0b7a6a; --mint:#d9f2e6; --lime:#8fce4e;
+  --orange:#f07300; --orange-soft:#fff0e0; --blue:#1d7fd1; --blue-soft:#e3f1fc;
+  --red:#d64545; --amber:#b77900; --amber-soft:#fff6dd;
+  --shadow:0 10px 30px rgba(7,60,50,.10); --radius:20px;
+  --nav-bg:rgba(255,255,255,.92);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0c1714; --bg2:#10211c; --card:#15241f; --card2:#1a2c26;
+    --ink:#eaf4ef; --muted:#9db4aa; --line:#294239;
+    --teal:#2fbf9f; --teal2:#25a98a; --mint:#173d33; --lime:#a5dd6b;
+    --orange:#ff9a3d; --orange-soft:#3a2812; --blue:#5db2f0; --blue-soft:#16324a;
+    --red:#ff7a7a; --amber:#ffc95c; --amber-soft:#3a3010;
+    --shadow:0 10px 30px rgba(0,0,0,.35); --nav-bg:rgba(21,36,31,.94);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,var(--bg2),var(--bg) 340px);color:var(--ink);min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.app{max-width:1120px;margin:0 auto;padding:14px 14px calc(118px + max(env(safe-area-inset-bottom,0px),0px))}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.logo{width:40px;height:40px;border-radius:14px;flex:0 0 auto;box-shadow:var(--shadow)}
+.topbar .date{font-size:.85rem;color:var(--muted);font-weight:600}
+.topbar h1{font-size:1.3rem;margin:1px 0 0;letter-spacing:-.02em}
+.topbar .spacer{flex:1}
+.streak{background:var(--orange-soft);color:var(--orange);font-weight:800;border-radius:999px;padding:8px 13px;font-size:.9rem;white-space:nowrap}
+.datebar{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.datebar input[type=date]{flex:1;min-width:150px}
+.panel{display:none}
+.panel.active{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel.active{animation:none}*{transition:none!important}}
+.grid{display:grid;gap:14px}
+@media(min-width:860px){.grid.two{grid-template-columns:1fr 1fr}.grid.hero{grid-template-columns:1.15fr .85fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 4px;font-size:1.12rem;letter-spacing:-.01em}
+.card h3{margin:0 0 8px;font-size:1rem}
+.sub{color:var(--muted);font-size:.92rem;line-height:1.45;margin:0 0 12px}
+.sub:empty{display:none}
+.small{font-size:.85rem;color:var(--muted);line-height:1.45}
+.btn{border:0;border-radius:14px;min-height:48px;padding:11px 18px;font-weight:750;background:var(--teal);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+@media(prefers-color-scheme:dark){.btn{color:#06231d}}
+.btn:active{transform:scale(.98)}
+.btn.secondary{background:var(--mint);color:var(--teal)}
+.btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--line)}
+.btn.warn{background:var(--orange-soft);color:var(--orange)}
+.btn.danger{background:transparent;color:var(--red);border:1.5px solid var(--line)}
+.btn.small-btn{min-height:42px;padding:8px 14px;border-radius:12px;font-size:.92rem}
+.btn.block{width:100%}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card2);border-radius:999px;min-height:40px;padding:8px 14px;font-weight:650;font-size:.9rem}
+.chip:active{background:var(--mint)}
+label.field{display:block;font-size:.86rem;font-weight:700;color:var(--muted);margin-bottom:12px}
+label.field span{display:block;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:14px;background:var(--card2);padding:11px 13px;font-size:1rem}
+textarea{min-height:76px;resize:vertical}
+input[type=time]{min-height:46px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.formgrid .full{grid-column:1/-1}
+@media(max-width:420px){.formgrid{grid-template-columns:1fr 1fr}.formgrid .span2{grid-column:1/-1}}
+.ringwrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ring{position:relative;width:168px;height:168px;flex:0 0 auto;margin:0 auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .track{stroke:var(--mint)}
+.ring .prog{stroke:var(--teal2);stroke-linecap:round;transition:stroke-dashoffset .5s ease}
+.ring.over .prog{stroke:var(--orange)}
+.ringcenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ringcenter b{font-size:1.9rem;letter-spacing:-.03em;line-height:1}
+.ringcenter span{color:var(--muted);font-size:.82rem;font-weight:650;margin-top:4px;padding:0 18px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;min-width:220px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.18rem;letter-spacing:-.02em}
+.stat span{font-size:.78rem;color:var(--muted);font-weight:700}
+.bar-row{margin:12px 0}
+.bar-row .bar-head{display:flex;justify-content:space-between;font-size:.9rem;font-weight:700;margin-bottom:6px}
+.bar-row .bar-head span:last-child{color:var(--muted);font-weight:650}
+.bar{height:11px;border-radius:999px;background:var(--mint);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:var(--teal2);transition:width .45s ease}
+.bar.protein i{background:var(--orange)} .bar.carbs i{background:var(--lime)} .bar.fat i{background:#c98a2d} .bar.fiber i{background:#3d9970} .bar.waterbar i{background:var(--blue)}
+.alert{background:var(--amber-soft);border:1px solid var(--amber);border-radius:16px;padding:13px 15px;margin-bottom:14px;font-size:.94rem;line-height:1.5}
+.alert b{color:var(--amber)}
+.setup-cta{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;border-radius:var(--radius);padding:20px;margin-bottom:14px;box-shadow:var(--shadow)}
+@media(prefers-color-scheme:dark){.setup-cta{color:#06231d}}
+.setup-cta h2{margin:0 0 12px;font-size:1.2rem}
+.setup-cta .btn{background:#fff;color:var(--teal)}
+.meal-group{border-top:1px solid var(--line);padding:13px 0 4px}
+.meal-group:first-of-type{border-top:0;padding-top:2px}
+.meal-head{display:flex;align-items:center;gap:10px}
+.meal-head h3{margin:0;flex:1}
+.meal-head .kcal{font-weight:800;color:var(--teal)}
+.entry{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin:9px 0}
+.entry .grow{flex:1;min-width:0}
+.entry b{display:block;overflow-wrap:anywhere}
+.entry .meta{font-size:.84rem;color:var(--muted);margin-top:2px;line-height:1.4}
+.iconbtn{border:0;background:transparent;color:var(--red);width:40px;height:40px;border-radius:12px;font-size:1.15rem;flex:0 0 auto}
+.empty{color:var(--muted);font-size:.92rem;padding:8px 0 12px}
+.water-big{font-size:2rem;font-weight:850;letter-spacing:-.03em}
+.water-big span{font-size:1rem;color:var(--muted);font-weight:700}
+.quickrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.quickrow .chip{padding:8px 4px}
+.bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + max(env(safe-area-inset-bottom,0px),0px));width:min(680px,calc(100% - 24px));background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;box-shadow:0 14px 40px rgba(0,0,0,.18);display:grid;grid-template-columns:repeat(5,1fr);padding:8px;z-index:50}
+.bottomnav button{border:0;background:transparent;border-radius:17px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.74rem;font-weight:750;color:var(--muted);position:relative;padding:6px 2px}
+.bottomnav button svg{width:23px;height:23px}
+.bottomnav button.active{background:var(--mint);color:var(--teal)}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(102px + max(env(safe-area-inset-bottom,0px),0px));background:var(--ink);color:var(--bg);padding:13px 19px;border-radius:999px;font-weight:700;font-size:.93rem;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:calc(100% - 32px);text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <img class="logo" src="./icon-192.png" alt="Fuel Log">
+    <div>
+      <div class="date" id="header-date">Today</div>
+      <h1 id="header-title">Fuel Log</h1>
+    </div>
+    <div class="spacer"></div>
+  </header>
+  <div class="card">
+    <h2>PWA Ready</h2>
+    <p class="sub">This package includes <code>index.html</code>, <code>manifest.json</code>, <code>sw.js</code>, <code>icon-192.png</code>, and <code>icon-512.png</code>.</p>
+    <p class="small">Upload all files in the ZIP to your GitHub repository root and enable GitHub Pages in Settings &rarr; Pages.</p>
+  </div>
+</div>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
