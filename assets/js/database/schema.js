@@ -1,5 +1,5 @@
 /**
- * Trackenza — Iteration 01, Task 03
+ * Trackenza — Iteration 01, Task 03 (Patched)
  * Versioned IndexedDB schema definition.
  */
 export const DB_NAME = 'trackenza_db';
@@ -37,16 +37,21 @@ export const STORE_SCHEMAS = Object.freeze([
 
 /**
  * Apply schema upgrades safely without deleting existing user stores.
+ * Checks and creates missing indexes independently on both new and existing stores.
  * @param {IDBDatabase} db
+ * @param {IDBTransaction | null} [upgradeTransaction]
  */
-export function applySchema(db) {
+export function applySchema(db, upgradeTransaction = null) {
   for (const def of STORE_SCHEMAS) {
-    if (!db.objectStoreNames.contains(def.name)) {
-      const store = db.createObjectStore(def.name, { keyPath: def.keyPath });
-      for (const idx of def.indexes) {
-        if (!store.indexNames.contains(idx.name)) {
-          store.createIndex(idx.name, idx.keyPath, idx.options);
-        }
+    const store = db.objectStoreNames.contains(def.name)
+      ? upgradeTransaction?.objectStore(def.name)
+      : db.createObjectStore(def.name, { keyPath: def.keyPath });
+
+    if (!store) continue;
+
+    for (const idx of def.indexes) {
+      if (!store.indexNames.contains(idx.name)) {
+        store.createIndex(idx.name, idx.keyPath, idx.options);
       }
     }
   }

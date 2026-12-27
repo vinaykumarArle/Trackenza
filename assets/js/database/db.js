@@ -43,7 +43,7 @@ export function initDatabase() {
 
     request.onupgradeneeded = (event) => {
       try {
-        applySchema(event.target.result);
+        applySchema(event.target.result, event.target.transaction);
       } catch (err) {
         if (!settled) {
           settled = true;

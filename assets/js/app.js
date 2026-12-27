@@ -1,19 +1,25 @@
 /**
- * Trackenza — Iteration 01, Task 03
- * Single Application Entry Point with IndexedDB bootstrap.
+ * Trackenza — Iteration 01, Task 03 (Patched)
+ * Single Application Entry Point with safe IndexedDB startup & retry support.
  */
 import { APP_CONFIG } from './config.js';
 import { initEvents } from './events.js';
 import { initNavigation, setDashboardState } from './ui/navigation.js';
 import { initDatabase } from './database/db.js';
 
-let appStarted = false;
+let uiInitialized = false;
+let dbReady = false;
+let startupPromise = null;
+
+function removeStorageBanner() {
+  const existing = document.getElementById('storageStatusBanner');
+  if (existing) existing.remove();
+}
 
 function showStorageBanner(message) {
   const main = document.getElementById('mainContent');
   if (!main) return;
-  const existing = document.getElementById('storageStatusBanner');
-  if (existing) existing.remove();
+  removeStorageBanner();
 
   const box = document.createElement('div');
   box.id = 'storageStatusBanner';
@@ -29,34 +35,61 @@ function showStorageBanner(message) {
   desc.className = 'state-desc';
   desc.textContent = message;
 
-  box.append(title, desc);
+  const retryBtn = document.createElement('button');
+  retryBtn.type = 'button';
+  retryBtn.className = 'btn btn--ghost';
+  retryBtn.textContent = 'Retry storage connection';
+  retryBtn.addEventListener('click', () => {
+    startApp({ retry: true });
+  }, { once: true });
+
+  box.append(title, desc, retryBtn);
   main.prepend(box);
 }
 
-export async function startApp() {
-  if (appStarted) return false;
-  appStarted = true;
+/**
+ * Initialize UI once and initialize IndexedDB with retry support on failure.
+ * @param {{ retry?: boolean }} [options]
+ * @returns {Promise<boolean>}
+ */
+export async function startApp(options = {}) {
+  if (dbReady && !options.retry) return true;
+  if (startupPromise) return startupPromise;
 
-  try {
+  if (!uiInitialized) {
+    uiInitialized = true;
     initEvents();
     initNavigation(window.location.hash);
 
     window.addEventListener('trackenza:db-versionchange', (event) => {
+      dbReady = false;
       showStorageBanner(event.detail?.message || 'Database updated in another tab. Reload to continue.');
     });
-
-    await initDatabase();
-    return true;
-  } catch (err) {
-    console.error(`[${APP_CONFIG.name}] Startup/DB error:`, err);
-    setDashboardState('error');
-    showStorageBanner(err?.message || 'Trackenza could not initialize local storage. Please reload or check browser settings.');
-    return false;
   }
+
+  startupPromise = (async () => {
+    try {
+      await initDatabase();
+      dbReady = true;
+      removeStorageBanner();
+      setDashboardState('empty');
+      return true;
+    } catch (err) {
+      dbReady = false;
+      console.error(`[${APP_CONFIG.name}] Startup/DB error:`, err);
+      setDashboardState('error');
+      showStorageBanner(err?.message || 'Trackenza could not initialize local storage. Please reload or check browser settings.');
+      return false;
+    } finally {
+      startupPromise = null;
+    }
+  })();
+
+  return startupPromise;
 }
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', startApp, { once: true });
+  document.addEventListener('DOMContentLoaded', () => startApp(), { once: true });
 } else {
   startApp();
 }

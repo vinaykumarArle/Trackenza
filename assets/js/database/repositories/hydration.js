@@ -1,6 +1,6 @@
 /**
- * Trackenza — Iteration 01, Task 03
- * Hydration entries repository (CRUD + local-date query).
+ * Trackenza — Iteration 01, Task 03 (Patched)
+ * Hydration entries repository (complete CRUD + local-date query).
  */
 import { STORES } from '../schema.js';
 import { withTransaction, generateId } from '../db.js';
@@ -8,7 +8,7 @@ import { StorageError, STORAGE_ERROR_CODES } from '../../errors.js';
 import { validatePositiveNumber, validateString } from '../../validation.js';
 import { isValidLocalDateString } from '../../utils/date.js';
 
-function validateHydrationInput(input) {
+function validateHydrationInput(input, { isUpdate = false } = {}) {
   if (!input || typeof input !== 'object') {
     throw new StorageError(STORAGE_ERROR_CODES.VALIDATION_ERROR, 'Hydration entry must be an object.');
   }
@@ -22,6 +22,10 @@ function validateHydrationInput(input) {
     throw new StorageError(STORAGE_ERROR_CODES.VALIDATION_ERROR, 'Date must be a valid local YYYY-MM-DD string.');
   }
 
+  if (isUpdate && (!input.id || typeof input.id !== 'string')) {
+    throw new StorageError(STORAGE_ERROR_CODES.VALIDATION_ERROR, 'A valid record id is required for updates.');
+  }
+
   return {
     id: input.id ? String(input.id).trim() : generateId('water'),
     amount: amount.value,
@@ -31,8 +35,9 @@ function validateHydrationInput(input) {
 }
 
 export async function createHydrationEntry(input) {
-  const clean = validateHydrationInput(input);
-  const record = { ...clean, createdAt: Date.now() };
+  const clean = validateHydrationInput(input, { isUpdate: false });
+  const now = Date.now();
+  const record = { ...clean, createdAt: now, updatedAt: now };
   await withTransaction(STORES.HYDRATION_ENTRIES, 'readwrite', (tx) => {
     tx.objectStore(STORES.HYDRATION_ENTRIES).add(record);
   });
@@ -69,6 +74,35 @@ export async function getAllHydrationEntries() {
       const req = tx.objectStore(STORES.HYDRATION_ENTRIES).getAll();
       req.onsuccess = () => resolve(req.result || []);
       req.onerror = () => reject(req.error);
+    });
+  });
+}
+
+export async function updateHydrationEntry(input) {
+  const clean = validateHydrationInput(input, { isUpdate: true });
+
+  return withTransaction(STORES.HYDRATION_ENTRIES, 'readwrite', (tx) => {
+    return new Promise((resolve, reject) => {
+      const store = tx.objectStore(STORES.HYDRATION_ENTRIES);
+      const getReq = store.get(clean.id);
+      getReq.onerror = () => reject(getReq.error);
+      getReq.onsuccess = () => {
+        const existing = getReq.result;
+        if (!existing) {
+          reject(new StorageError(STORAGE_ERROR_CODES.NOT_FOUND, `Hydration entry "${clean.id}" not found.`));
+          return;
+        }
+        const updated = {
+          ...existing,
+          ...clean,
+          id: existing.id,
+          createdAt: existing.createdAt,
+          updatedAt: Date.now(),
+        };
+        const putReq = store.put(updated);
+        putReq.onsuccess = () => resolve(updated);
+        putReq.onerror = () => reject(putReq.error);
+      };
     });
   });
 }
