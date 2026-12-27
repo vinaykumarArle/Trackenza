@@ -1,28 +1,20 @@
 /**
- * Trackenza Iteration 01 — Task 01
- * Accessible View Navigation (Touch + Keyboard, Single-Bind Safe)
+ * Trackenza — Iteration 01, Task 02.2
+ * View Navigation & Dashboard State Rendering (No self-initialization)
  */
+import { APP_CONFIG, resolveView, resolveDemoState } from '../config.js';
 
-const VALID_VIEWS = new Set(['dashboard', 'food', 'badges', 'settings']);
-let initialized = false;
-
-/**
- * Switch the active application view.
- * @param {string} viewId
- * @param {{ focusHeading?: boolean }} [options]
- */
 export function navigateTo(viewId, options = {}) {
-  const targetView = VALID_VIEWS.has(viewId) ? viewId : 'dashboard';
+  const targetView = resolveView(viewId);
 
-  document.querySelectorAll('.view-section').forEach((section) => {
+  document.querySelectorAll(APP_CONFIG.selectors.viewSections).forEach((section) => {
     const isActive = section.dataset.view === targetView;
     section.classList.toggle('is-active', isActive);
     section.hidden = !isActive;
   });
 
-  document.querySelectorAll('[data-nav-target]').forEach((btn) => {
-    const isActive = btn.dataset.navTarget === targetView;
-    if (isActive) {
+  document.querySelectorAll(APP_CONFIG.selectors.navTargets).forEach((btn) => {
+    if (btn.dataset.navTarget === targetView) {
       btn.setAttribute('aria-current', 'page');
     } else {
       btn.removeAttribute('aria-current');
@@ -35,67 +27,32 @@ export function navigateTo(viewId, options = {}) {
     heading.focus({ preventScroll: true });
   }
 
-  if (window.location.hash !== `#${targetView}`) {
+  if (typeof history !== 'undefined' && window.location.hash !== `#${targetView}`) {
     history.replaceState(null, '', `#${targetView}`);
   }
+
+  return targetView;
 }
 
-/**
- * Initialize navigation listeners once.
- */
-export function initNavigation() {
-  if (initialized) return;
-  initialized = true;
+export function setDashboardState(stateId) {
+  const nextState = resolveDemoState(stateId);
 
-  const navLinks = Array.from(document.querySelectorAll('[data-nav-target]'));
-
-  navLinks.forEach((btn, idx) => {
-    btn.addEventListener('click', () => {
-      navigateTo(btn.dataset.navTarget, { focusHeading: true });
-    });
-
-    btn.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-        event.preventDefault();
-        const next = navLinks[(idx + 1) % navLinks.length];
-        next.focus();
-      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-        event.preventDefault();
-        const prev = navLinks[(idx - 1 + navLinks.length) % navLinks.length];
-        prev.focus();
-      }
-    });
+  document.querySelectorAll(APP_CONFIG.selectors.demoStatePanels).forEach((panel) => {
+    const isMatch = panel.dataset.statePanel === nextState;
+    panel.hidden = !isMatch;
+    panel.setAttribute('aria-hidden', String(!isMatch));
   });
 
-  // Quick-view state preview controls on Dashboard (Task 01 QA only)
-  document.querySelectorAll('[data-demo-state]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const targetState = btn.dataset.demoState;
-      document.querySelectorAll('[data-state-panel]').forEach((panel) => {
-        panel.hidden = panel.dataset.statePanel !== targetState;
-      });
-    });
+  document.querySelectorAll(APP_CONFIG.selectors.demoStateButtons).forEach((btn) => {
+    const isSelected = btn.dataset.demoState === nextState;
+    btn.setAttribute('aria-pressed', String(isSelected));
   });
 
-  // Accessible modal open/close triggers
-  const dialog = document.getElementById('shellDialog');
-  document.querySelectorAll('[data-open-dialog]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (dialog && typeof dialog.showModal === 'function') {
-        dialog.showModal();
-      }
-    });
-  });
-  document.querySelectorAll('[data-close-dialog]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (dialog && dialog.open) {
-        dialog.close();
-      }
-    });
-  });
-
-  const initialHash = window.location.hash.replace('#', '');
-  navigateTo(initialHash || 'dashboard');
+  return nextState;
 }
 
-initNavigation();
+export function initNavigation(initialHash = '') {
+  const cleaned = String(initialHash || '').replace(/^#/, '');
+  navigateTo(cleaned || APP_CONFIG.defaultView);
+  setDashboardState(APP_CONFIG.defaultDemoState);
+}
