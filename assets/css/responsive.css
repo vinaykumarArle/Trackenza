@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Trackenza Iteration 01 — Responsive Breakpoints (320px -> Desktop)
+   ========================================================================== */
+
+/* Ultra-narrow safety (320px) */
+@media (max-width: 359px) {
+  .app-header {
+    padding-inline: var(--space-3);
+  }
+  .app-main {
+    padding-inline: var(--space-3);
+  }
+  .brand-tagline {
+    display: none;
+  }
+  .card {
+    padding: var(--space-3);
+  }
+}
+
+/* Small tablets / large phones */
+@media (min-width: 520px) {
+  .kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Tablet & Desktop — Sidebar Rail Navigation */
+@media (min-width: 768px) {
+  .app-shell {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "nav header"
+      "nav main";
+  }
+
+  .app-header {
+    grid-area: header;
+    padding-inline: var(--space-6);
+  }
+
+  .app-header .brand-group {
+    visibility: hidden;
+  }
+
+  .app-main {
+    grid-area: main;
+    padding: var(--space-6);
+  }
+
+  .app-nav {
+    grid-area: nav;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    border-top: 0;
+    border-right: 1px solid var(--border-subtle);
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: var(--space-5) var(--space-3);
+    gap: var(--space-6);
+  }
+
+  .nav-brand-desktop {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-inline: var(--space-2);
+  }
+
+  .nav-list {
+    max-width: none;
+    padding: 0;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+
+  .nav-link {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  .nav-link[aria-current="page"] {
+    background: var(--color-brand-soft);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .dashboard-grid {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
